@@ -202,7 +202,7 @@ app.put("/api/admissions/:id", async (req, res) => {
     const updatedAdmission = await Admission.findOneAndUpdate(
       { _id: id, owner: req.userId },
       stripReadOnly(req.body),
-      { new: true }
+      { returnDocument: "after" }
     );
     if (!updatedAdmission) return notFound(res);
     res.status(200).json(updatedAdmission);
@@ -341,7 +341,7 @@ app.put("/api/events/:id", async (req, res) => {
     const updatedEvent = await Event.findOneAndUpdate(
       { _id: id, owner: req.userId },
       stripReadOnly(req.body),
-      { new: true }
+      { returnDocument: "after" }
     );
     if (!updatedEvent) return notFound(res);
     res.status(200).json(updatedEvent);
@@ -409,7 +409,7 @@ app.put('/api/user', async (req, res) => {
     const updatedUser = await User.findByIdAndUpdate(
       req.userId,
       update,
-      { new: true, runValidators: true }
+      { returnDocument: "after", runValidators: true }
     ).select('-password');
 
     if (!updatedUser) {
